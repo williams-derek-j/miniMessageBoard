@@ -11,14 +11,16 @@
             <% if (messages.length > 0) { %>
                 <ul>
                     <% messages.forEach(message => { %>
-                        <li class="message">
-                            <h3 class="title"><%= message.title %></h3>
-                            <span class="desc"><%= message.desc %></span>
-                        </li>
+                        <a href="/message/<%= message.id %>">
+                            <li class="message">
+                                <h3 class="title"><%= message.title %></h3>
+                                <span class="desc"><%= message.desc %></span>
+                            </li>
+                        </a>
                     <% }) %>
                 </ul>
             <% } else { %>
-                <p>There are no magessages to display...</p>
+                <p>There are no messages to display...</p>
             <% } %>
         </div>
     </div>

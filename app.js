@@ -20,17 +20,14 @@ app.use(express.urlencoded({ extended: true }))
 app.use(morgan('dev'))
 
 app.get("/", (req, res) => {
-    console.log("request to /")
-
-    // const messages = [{ title:"Blog 1", author:"Author 1", desc: "desc 1", content:"content 1" }, { title:"Blog 2", author:"Author 2", desc: "desc 2", content:"content 2" }, { title:"Blog 3", author:"Author 3", desc: "desc 3", content:"content 3" }]
-    // res.render("index", { messages, title: "Home" })
+    console.log("request to home")
 
     Message.find()
         .then(result => {
             res.render("index", { title: "Home", messages: result })
         }).catch(error => {
-        console.log(error)
-    })
+            console.log(error)
+        })
 })
 
 app.post("/", (req, res) => {
@@ -41,7 +38,7 @@ app.post("/", (req, res) => {
             res.redirect('/')
         }).catch(error => {
             console.log(error)
-    })
+        })
 })
 
 app.get("/about", (req, res) => {
@@ -52,6 +49,29 @@ app.get("/about", (req, res) => {
 app.get("/create", (req, res) => {
     console.log("request to create")
     res.render("create", { title: "Create", model: Message })
+})
+
+app.get("/message/:id", (req, res) => {
+    console.log(`request to ${req.params.id}`)
+
+    Message.findById(req.params.id)
+        .then(result => {
+            res.render(`message`, { title: "View Message", message: result })
+        }).catch(error => {
+            console.log(error)
+            res.status(404).render("404", { title: "404" })
+        })
+})
+
+app.delete("/message/:id", (req, res) => {
+    console.log(`request to delete ${req.params.id}`)
+
+    Message.findByIdAndDelete(req.params.id)
+        .then(result => {
+            res.json({ redirect: '/' })
+        }).catch(error => {
+            console.log(error)
+        })
 })
 
 app.use("/", (req, res) => {
