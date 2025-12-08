@@ -6,7 +6,7 @@ import { Message } from "./models/message.js";
 
 const app = express()
 
-const dbURI = "mongodb+srv://djtyson_db_user:cuIAzsL8eKM2r6ub@minimessageboard.z0wqbi6.mongodb.net/miniMessageBoard"
+const dbURI = ""
 mongoose.connect(dbURI)
     .then(result => {
         app.listen(3000, () => {

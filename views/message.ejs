@@ -17,7 +17,6 @@
     const buttonDelete = document.querySelector('.message > button.delete');
 
     buttonDelete.addEventListener('click', () => {
-        console.log('buttonDel clicked')
         const endpoint = `/message/${buttonDelete.dataset.doc}`
 
         fetch(endpoint, {
