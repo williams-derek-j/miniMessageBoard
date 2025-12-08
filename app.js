@@ -16,6 +16,7 @@ mongoose.connect(dbURI)
 app.set("view engine", "ejs")
 
 app.use(express.static("public"))
+app.use(express.urlencoded({ extended: true }))
 app.use(morgan('dev'))
 
 app.get("/", (req, res) => {
@@ -29,6 +30,17 @@ app.get("/", (req, res) => {
             res.render("index", { title: "Home", messages: result })
         }).catch(error => {
         console.log(error)
+    })
+})
+
+app.post("/", (req, res) => {
+    console.log('message created:', req.body)
+
+    new Message(req.body).save()
+        .then(result => {
+            res.redirect('/')
+        }).catch(error => {
+            console.log(error)
     })
 })
 
