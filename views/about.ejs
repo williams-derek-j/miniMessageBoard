@@ -1,29 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
-</head>
+<%- include("./partials/head.ejs") %>
+
 <body>
-    <nav class="primary-header">
-        <div class="nameplate">
-            <div class="logo"><a href="/" class="linkHome"><h1>Home</h1></a></div>
-            <span class="tagline">A website for Odin Project made using NetNinja's Node.js tutorial</span>
-        </div>
-        <ul class="links">
-            <li class="linkAbout"><a href="/about"><span>About</span></a></li>
-            <li class="linkBlogsCreate"><a href="/blogs/create"><span>Create Blog</span></a></li>
-        </ul>
-    </nav>
+    <%- include("./partials/header.ejs") %>
+
     <div class="content about">
         <h2>About Us</h2>
     </div>
-    <nav class="primary-footer">
-        <ul class="links">
-            <li><a href="/" class="linkHome"><span>Home</span></a></li>
-            <li><a href="/about" class="linkAbout"><span>About</span></a></li>
-            <li><a href="/blogs/create" class="linkBlogsCreate"><span>Create Blog</span></a></li>
-        </ul>
-    </nav>
+
+    <%- include("./partials/footer.ejs") %>
 </body>
 </html>
