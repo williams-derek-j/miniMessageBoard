@@ -8,7 +8,7 @@ const dbURI = process.env.dbURI
 
 const app = express()
 
-const baseUrl = '/messages'
+const baseUrl = "/messagesx"
 
 mongoose.connect(dbURI)
     .then(result => {
@@ -20,7 +20,7 @@ app.set("view engine", "ejs")
 
 app.use(express.static("public"))
 app.use(express.urlencoded({ extended: true }))
-app.use(morgan('dev'))
+app.use(morgan("dev"))
 app.use((req, res, next) => {
     req.baseUrl = baseUrl
 
