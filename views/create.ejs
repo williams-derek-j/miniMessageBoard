@@ -6,7 +6,7 @@
     <%- include("./partials/header.ejs") %>
 
     <div class="content messageCreate">
-        <form action="/" method="POST">
+        <form action="<%= baseUrl %>" method="POST">
             <label for="title">Title:</label>
             <input type="text" id="title" name="title" required>
 

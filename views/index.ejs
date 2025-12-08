@@ -11,7 +11,7 @@
             <% if (messages.length > 0) { %>
                 <ul>
                     <% messages.forEach(message => { %>
-                        <a href="/message/<%= message.id %>">
+                        <a href="<%= baseUrl %>/<%= message.id %>">
                             <li class="message">
                                 <h3 class="title"><%= message.title %></h3>
                                 <span class="desc"><%= message.desc %></span>

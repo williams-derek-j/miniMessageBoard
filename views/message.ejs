@@ -4,7 +4,7 @@
 <body>
     <%- include("./partials/header.ejs") %>
 
-    <div class="content message">
+    <div data-url="<%= baseUrl %>" class="content message">
         <h2 class="title"><%= message.title %></h2>
         <h3 class="desc"><%= message.desc %></h3>
         <p class="content"><%= message.content %></p>
@@ -15,9 +15,10 @@
 </body>
 <script>
     const buttonDelete = document.querySelector('.message > button.delete');
+    const baseUrl = document.querySelector('.content.message').dataset.url;
 
     buttonDelete.addEventListener('click', () => {
-        const endpoint = `/message/${buttonDelete.dataset.doc}`
+        const endpoint = `${baseUrl}/${buttonDelete.dataset.doc}`
 
         fetch(endpoint, {
             method: 'DELETE',
