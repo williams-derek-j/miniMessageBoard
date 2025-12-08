@@ -1,12 +1,14 @@
+import 'dotenv/config'
 import express from "express"
 import morgan from "morgan"
 import mongoose from "mongoose"
 import "./models/message.js"
 import { Message } from "./models/message.js";
 
+const dbURI = process.env.dbURI
+
 const app = express()
 
-const dbURI = ""
 mongoose.connect(dbURI)
     .then(result => {
         app.listen(3000, () => {
