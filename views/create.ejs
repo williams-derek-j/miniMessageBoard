@@ -18,7 +18,7 @@
             <input type="text" id="desc" name="desc" <%= data && data.desc ? `value=${data.desc}` : "" %>>
 
             <label for="content">Text:</label>
-            <textarea id="content" name="content" rows="8" cols="50" <%= data && data.content ? `value=${data.content}` : "" %> required></textarea>
+            <textarea id="content" name="content" rows="8" cols="50" required><%= data?.content || "" %></textarea>
 
             <button class="buttonSubmit">Submit</button>
         </form>
