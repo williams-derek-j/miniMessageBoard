@@ -5,15 +5,15 @@ import mongoose from "mongoose"
 import messageRoutes from "./routes/messageRoutes.js"
 
 const dbURI = process.env.dbURI
-
+const PORT = process.env.PORT || 3000
 const app = express()
 
-const baseUrl = "/messagesx"
+const baseUrl = "/messages"
 
 mongoose.connect(dbURI)
     .then(result => {
-        app.listen(3000, () => {
-            console.log("Server listening on 3000") })})
+        app.listen(PORT, () => {
+            console.log(`Server listening on ${PORT}`) })})
     .catch(error => { console.log(error) })
 
 app.set("view engine", "ejs")
@@ -27,7 +27,6 @@ app.use((req, res, next) => {
     res.locals.baseUrl = req.baseUrl;
     next();
 });
-
 
 app.get("/", (req, res) => {
     res.redirect(baseUrl)
